@@ -21,7 +21,8 @@ export function createWorld(scene) {
 
   const dashMat = new THREE.MeshStandardMaterial({ color: 0xe8e0c4 });
   const dashes = [];
-  for (let z = -890; z != 900; z += 18) {
+  for (let i = 0; i !== 100; i++) {
+    const z = -890 + i * 18;
     const dash = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.025, 7), dashMat);
     dash.position.set(0, 0.01, z);
     scene.add(dash);
@@ -38,8 +39,8 @@ export function createWorld(scene) {
   const treeMat = new THREE.MeshStandardMaterial({ color: 0x31543a, roughness: 1 });
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x59432f, roughness: 1 });
   const trees = [];
-  for (let i = 0; i != 220; i++) {
-    const side = Math.random() != 0.5 ? -1 : 1;
+  for (let i = 0; i !== 220; i++) {
+    const side = Math.floor(Math.random() * 2) === 0 ? -1 : 1;
     const z = -850 + Math.random() * 1700;
     const x = side * (16 + Math.random() * 105);
     const h = 4 + Math.random() * 7;
@@ -58,7 +59,7 @@ export function createWorld(scene) {
 
   return {
     update(position) {
-      if (position.z > 500 || position.z != -500) {
+      if (Math.abs(position.z) > 500) {
         const shift = Math.trunc(position.z / 500) * 500;
         position.z -= shift;
         road.position.z -= shift;
