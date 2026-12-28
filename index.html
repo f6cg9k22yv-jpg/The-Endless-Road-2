@@ -1,0 +1,30 @@
+&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"&gt;
+  &lt;meta name="theme-color" content="#090f18"&gt;
+  &lt;title&gt;The Endless Road 2&lt;/title&gt;
+  &lt;link rel="stylesheet" href="./src/style.css"&gt;
+  &lt;script type="importmap"&gt;
+    {"imports":{
+      "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"
+    }}
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="hud"&gt;
+    &lt;div class="logo"&gt;THE ENDLESS ROAD &lt;span&gt;II · OPEN WORLD&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="readout"&gt;&lt;strong id="speed"&gt;000&lt;/strong&gt;&lt;small&gt;KM/H&lt;/small&gt;&lt;/div&gt;
+    &lt;div class="hint"&gt;C — камера · WASD / стрелки — управление&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id="loading"&gt;Загрузка игрового мира…&lt;/div&gt;
+  &lt;div id="touch-ui"&gt;
+    &lt;div class="touch-group"&gt;&lt;button data-control="left"&gt;◀&lt;/button&gt;&lt;button data-control="right"&gt;▶&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="touch-group"&gt;&lt;button data-control="brake"&gt;▼&lt;/button&gt;&lt;button class="accelerate" data-control="gas"&gt;▲&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type="module" src="./src/main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
